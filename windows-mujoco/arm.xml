@@ -1,0 +1,23 @@
+<mujoco model="bench_arm">
+  <compiler angle="degree"/>
+  <option timestep="0.002" gravity="0 0 -9.81"/>
+  <worldbody>
+    <light pos="0 -1 2" dir="0 0 -1"/>
+    <geom type="plane" size="1 1 0.05" rgba="0.32 0.42 0.48 1"/>
+    <geom type="cylinder" contype="0" conaffinity="0" size="0.05 0.32" pos="0 0.09 0.32"/>
+    <body name="link" pos="0 0 0.65">
+      <joint name="shoulder" type="hinge" axis="0 1 0"
+             range="-80 80" damping="0.08"/>
+      <geom type="capsule" fromto="0 0 0 0 0 -0.38"
+            size="0.027" mass="0.4" rgba="1 0.45 0.12 1"/>
+      <site name="tip" pos="0 0 -0.38" size="0.035" rgba="0 0.9 0.8 1"/>
+    </body>
+  </worldbody>
+  <actuator>
+    <motor name="drive" joint="shoulder" ctrlrange="-2 2"/>
+  </actuator>
+  <sensor>
+    <jointpos name="angle" joint="shoulder"/>
+    <jointvel name="speed" joint="shoulder"/>
+  </sensor>
+</mujoco>
