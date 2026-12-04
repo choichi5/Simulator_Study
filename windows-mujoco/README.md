@@ -13,16 +13,16 @@
 ```powershell
 git clone --branch master https://github.com/choichi5/Simulator_Study.git
 cd Simulator_Study
-cd windows-mujoco
 py -3.12 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install mujoco==3.3.7
-.\.venv\Scripts\python.exe -c "import mujoco; print(mujoco.__version__)"
-.\.venv\Scripts\python.exe -m mujoco.viewer --mjcf=arm.xml
+cd windows-mujoco
+..\.venv\Scripts\python.exe -m pip install mujoco==3.3.7
+..\.venv\Scripts\python.exe -c "import mujoco; print(mujoco.__version__)"
+..\.venv\Scripts\python.exe -m mujoco.viewer --mjcf=arm.xml
 ```
 
 **성공 기준**　터미널에 3.3.7이 찍히고 창에 수직으로 매달린 막대가 보인다. 처음부터 정지해 있어도 정상이다. 오른쪽 Control을 열고 drive 슬라이더를 조금 움직여 보자. 힘을 되돌렸을 때 막대는 어느 쪽으로 움직이는가? 창을 닫으면 PowerShell로 돌아온다.
 
-이후 명령은 모두 이 폴더에서 실행한다. 가상환경의 python.exe를 직접 지정하므로 활성화 명령은 생략한다. [Python 다운로드](https://www.python.org/downloads/windows/) · [Git for Windows](https://git-scm.com/downloads/win) · [MuJoCo 공식 Python 뷰어](https://mujoco.readthedocs.io/en/3.3.7/python.html#interactive-viewer)
+가상환경은 레포 폴더 Simulator_Study의 .venv에 만들고, 이후 명령은 모두 그 안의 windows-mujoco 폴더에서 실행한다. 명령의 ..은 상위 폴더를 뜻한다. 가상환경의 python.exe를 직접 지정하므로 활성화 명령은 생략한다. [Python 다운로드](https://www.python.org/downloads/windows/) · [Git for Windows](https://git-scm.com/downloads/win) · [MuJoCo 공식 Python 뷰어](https://mujoco.readthedocs.io/en/3.3.7/python.html#interactive-viewer)
 
 ## 2장 · 내 손으로 첫 관절 만들기
 
@@ -40,7 +40,7 @@ VS Code나 메모장에서 lab.py 옆에 **first.xml**을 만들고 아래 내�
 ```
 
 ```powershell
-.\.venv\Scripts\python.exe -m mujoco.viewer --mjcf=first.xml
+..\.venv\Scripts\python.exe -m mujoco.viewer --mjcf=first.xml
 ```
 
 **좌표를 읽는 법**　body의 pos는 월드에서 관절이 달린 위치다. geom의 fromto는 그 몸체 안에서 캡슐 양 끝의 중심을 지정한다. 따라서 수직 자세에서 아래쪽 끝 중심의 높이는 0.65 − 0.38 = **0.27m**다. hinge는 Y축 주위의 회전 한 개만 허용한다.
@@ -67,7 +67,7 @@ print("end", data.time, data.site("tip").xpos[2])
 ```
 
 ```powershell
-.\.venv\Scripts\python.exe first_step.py
+..\.venv\Scripts\python.exe first_step.py
 ```
 
 **판정**　시작 높이는 약 0.3813m이고 끝 시간은 약 1초다. XML의 timestep이 0.002초이므로 500번 적분하면 1초가 된다. mj_forward는 시간을 전진시키지 않고 현재 자세의 끝점 좌표와 센서값을 갱신한다.
@@ -77,7 +77,7 @@ print("end", data.time, data.site("tip").xpos[2])
 ## 4장 · 센서로 자유 진동 측정하기
 
 ```powershell
-.\.venv\Scripts\python.exe lab.py passive --view
+..\.venv\Scripts\python.exe lab.py passive --view
 $rows = Import-Csv .\results\passive.csv
 $rows.Count
 $rows | Select-Object -First 1
@@ -103,7 +103,7 @@ Copy-Item .\results\passive.csv .\results\passive-baseline.csv
 ## 5장 · 일정한 힘으로 각도 바꾸기
 
 ```powershell
-.\.venv\Scripts\python.exe lab.py torque --torque 0.4 --view
+..\.venv\Scripts\python.exe lab.py torque --torque 0.4 --view
 Import-Csv .\results\torque.csv | Select-Object -Last 1
 ```
 
@@ -116,7 +116,7 @@ lab.py에서 torque 분기를 찾는다. 이 모드에서는 관절이 어느 �
 ## 6장 · PD 제어로 목표 추종하기
 
 ```powershell
-.\.venv\Scripts\python.exe lab.py pd --target 30 --kp 8 --kd 0.6 --view
+..\.venv\Scripts\python.exe lab.py pd --target 30 --kp 8 --kd 0.6 --view
 Import-Csv .\results\pd.csv | Select-Object -Last 1
 ```
 
@@ -131,7 +131,7 @@ Import-Csv .\results\pd.csv | Select-Object -Last 1
 목표는 30도다. ① 기본값 ② kp만 16으로 변경 ③ kp를 8로 복구하고 kd만 0.1로 변경하여 각각 실행한다. 매번 CSV를 pd-base.csv, pd-high-kp.csv, pd-low-kd.csv로 복사해 세 실험을 보존한다.
 
 ```powershell
-.\.venv\Scripts\python.exe lab.py pd --kp 16 --kd 0.6
+..\.venv\Scripts\python.exe lab.py pd --kp 16 --kd 0.6
 Copy-Item .\results\pd.csv .\results\pd-high-kp.csv
 $r = Import-Csv .\results\pd-high-kp.csv
 $angle = $r | ForEach-Object { [double]::Parse($_.angle_deg, [cultureinfo]::InvariantCulture) }
