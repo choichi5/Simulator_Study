@@ -1,0 +1,8 @@
+<mujoco model="first">
+  <worldbody>
+    <body name="link" pos="0 0 0.65">
+      <joint name="shoulder" type="hinge" axis="0 1 0"/>
+      <geom type="capsule" fromto="0 0 0 0 0 -0.38" size="0.027"/>
+    </body>
+  </worldbody>
+</mujoco>
